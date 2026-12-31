@@ -1,0 +1,33 @@
+// The card that tells how to put the game on the home screen. Then it opens as an app and works without the internet.
+
+import { h, mainButton, secondaryButton } from "./dom.js";
+import { t } from "./text.js";
+
+export const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+export const isTouchDevice = () => matchMedia("(pointer: coarse)").matches;
+
+/** An iPad asks for the Mac's pages, and is told from a Mac by its touch screen. */
+function system() {
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+  return /Android/.test(navigator.userAgent) ? "android" : "other";
+}
+
+/** `prompt` is the browser's own offer to install, when it has made one. */
+export function installCardSheet({ prompt, onUsed, onClose }) {
+  const kind = system();
+  // An iPhone has no such offer, and must always be told the way.
+  const add = kind !== "ios" && prompt && mainButton(t("web.install.add"), () => {
+    prompt.prompt();
+    onUsed();
+    onClose();
+  });
+  const close = (add ? secondaryButton : mainButton)(t(add ? "web.install.later" : "OK"), onClose);
+  const element = h("div", { class: "dialog install-card", role: "dialog", "aria-modal": "true", "aria-label": t("web.install.title") },
+    h("h2", {}, t("web.install.title")),
+    h("p", {}, t("web.install.why")),
+    add ? null : h("p", { class: "install-how" }, t(`web.install.${kind}`)),
+    // On iPhone the app on the home screen has its own, empty memory.
+    kind === "ios" ? h("p", { class: "install-note" }, t("web.install.iosNote")) : null,
+    add || null, close);
+  return { element, focus: add || close };
+}
