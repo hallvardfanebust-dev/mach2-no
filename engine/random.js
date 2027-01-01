@@ -19,8 +19,12 @@ export class SeededGenerator {
 
 /** The browser's own random numbers. For the game. */
 export class SystemGenerator {
-  #buffer = new BigUint64Array(1);
-  next() { return globalThis.crypto.getRandomValues(this.#buffer)[0]; }
+  #number = new BigUint64Array(1);
+  #bytes = new Uint8Array(this.#number.buffer);  // The same memory. Older browsers fill bytes only.
+  next() {
+    globalThis.crypto.getRandomValues(this.#bytes);
+    return this.#number[0];
+  }
 }
 
 /** A whole number from 0 up to, not including, count. Every number is equally likely. */

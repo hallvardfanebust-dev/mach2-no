@@ -34,7 +34,7 @@ function show(next) {
   document.documentElement.style.background = next.colour;
   next.layout();
   next.start?.();
-  updateHistory();
+  updateBack();
 }
 
 function showLevels() {
@@ -82,7 +82,7 @@ function openOverlay(content, focus, className = "") {
   screen.element.append(dim);
   // The card is still on its way up, and the browser must not scroll the page to meet it.
   focus.focus({ preventScroll: true });
-  updateHistory();
+  updateBack();
 }
 
 function openCard(number) {
@@ -108,7 +108,7 @@ function closeCard() {
   dim.inert = true;
   if (reducesMotion()) dim.remove();
   else dim.addEventListener("animationend", () => dim.remove());
-  updateHistory();
+  updateBack();
 }
 
 function play(number, isPractice) {
@@ -142,11 +142,34 @@ function endRound(result, isPractice) {
 // MARK: The back button
 
 /**
- * Android's back button closes the card, asks about quitting, or goes to Levels, instead of leaving the game. One extra
- * page in the browser's history catches it, and is there whenever Levels is not alone on the screen.
+ * Android's back button closes the card, asks about quitting, or goes to Levels, instead of leaving the game. Two things
+ * catch it whenever Levels is not alone on the screen. One extra page in the browser's history works in every browser, and
+ * for the back arrow on a computer. But Chrome skips that page when the screen has not been touched since the last press,
+ * so the second press would leave the game. A CloseWatcher, where there is one, gets the phone's button first and has no such limit.
  */
+let watcher = null;
 let hasExtraPage = false, removesExtraPage = false;
 const isOnLevels = () => card === null && !screen.onBack;
+
+function updateBack() {
+  if ("CloseWatcher" in window) updateWatcher();
+  updateHistory();
+}
+
+function updateWatcher() {
+  if (!isOnLevels() && !watcher) {
+    watcher = new CloseWatcher();
+    watcher.onclose = () => {  // Each one catches a single press.
+      watcher = null;
+      (card ?? screen).onBack?.();
+      updateBack();
+    };
+  } else if (isOnLevels() && watcher) {
+    watcher.onclose = null;
+    watcher.destroy();
+    watcher = null;
+  }
+}
 
 function updateHistory() {
   if (removesExtraPage) return;
@@ -163,12 +186,13 @@ addEventListener("popstate", () => {
   hasExtraPage = history.state === "game";
   if (removesExtraPage) removesExtraPage = false;
   else if (!hasExtraPage) (card ?? screen).onBack?.();
-  updateHistory();
+  updateBack();
 });
 
 // MARK: Keys, taps and the page itself
 
 addEventListener("keydown", (event) => {
+  if (event.key === "Escape") event.preventDefault();  // Handled below and on the screens. A CloseWatcher would take it for the back button too.
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || !screen) return;
   if (event.key === "Escape" && card) closeCard();
   // A chosen button takes Enter and Space itself.

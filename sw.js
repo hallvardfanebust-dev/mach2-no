@@ -3,21 +3,21 @@
 
 // The address is part of the name: every page on a domain shares the caches, and another copy must keep its own.
 const OURS = `mach2 ${self.registration.scope} `;
-const CACHE = `${OURS}3bddaa592d7b`;
+const CACHE = `${OURS}2ea95ff1a3af`;
 /** Each file with the mark of what is in it. */
 const FILES = [
-  ["./", "0e6648e12cebe5f35d27c90e6445fc4e"],
-  ["app.js", "765fc32a195190c5c3b6169fecc5bef7"],
+  ["./", "bc4dcd44c5670839831a99d09458dd42"],
+  ["app.js", "196348eb47bcef0ef72807233d83722e"],
   ["engine/answer.js", "bf2c00ba5539a90cfc9c8dee42208ad8"],
   ["engine/days.js", "59fbe4c5d0cab0e4e1c605d53b87262e"],
   ["engine/facts.js", "7ff730d3db48a3e3871900810ab7c966"],
   ["engine/hints.js", "e81a43db4dd7d1942382b5016a206768"],
   ["engine/history.js", "d1b60e478783737f7d9ad0e29e984db4"],
-  ["engine/levels.js", "e9ffd57a284f0d66dbf0271114fc8f0e"],
+  ["engine/levels.js", "7a3e9064f78626e98d5207b55fd8bba3"],
   ["engine/numbers.js", "ea90344907ce81b9a36f7e0ee8475a79"],
   ["engine/player.js", "f4a59bac980a896769b460ef73264d9a"],
   ["engine/queue.js", "4da4887771ba2d0589db35c1e5da6a18"],
-  ["engine/random.js", "66def40ae5db0c85a418c6847224f9d6"],
+  ["engine/random.js", "4c72c434cdb442d8d8bfe78f1e90bcc5"],
   ["engine/result.js", "a2765b92ea392e059b0e71cb065cfc81"],
   ["engine/round.js", "763fa8498a80512208df6b694e5b76ec"],
   ["engine/summary.js", "bfdb79e21b743731223c97c159a9481d"],
@@ -27,7 +27,7 @@ const FILES = [
   ["icons/apple-touch-icon.png", "d2f5000891b107ea2835c22b3878a0d1"],
   ["icons/icon-192.png", "76b86398a46455c5761834c4153d4caf"],
   ["icons/icon-512.png", "8dabae9d965b83eaa0d39dc8ea738f03"],
-  ["index.html", "0e6648e12cebe5f35d27c90e6445fc4e"],
+  ["index.html", "bc4dcd44c5670839831a99d09458dd42"],
   ["manifest.webmanifest", "458653da34ab830cb1f23c02ec1f7fe1"],
   ["offline.js", "94ee2af77d69d933ebbea363b931a8d9"],
   ["profile.js", "022e47aa300610f2f53b2ee3ee39b19f"],
@@ -46,7 +46,7 @@ const FILES = [
   ["ui/dom.js", "837e156d76bc1063f9e571be2e886a5e"],
   ["ui/end.js", "431d12b37b6b5e90811dc3b2021a63ea"],
   ["ui/icons.js", "0fe5c2c709e6a7b0616b830d9b58ac0d"],
-  ["ui/install.js", "eed44e2c10709a8b1b2ec6e8af99aa55"],
+  ["ui/install.js", "beb7258a2241d92f3dfddbdb39d3db96"],
   ["ui/level-card.js", "308a1f13de5c3a7c2ccf6276efa4d778"],
   ["ui/levels.js", "84d8a44ff1119bdac01a272f34f0aca7"],
   ["ui/map.js", "da44114d877205e467a31fdb7a9bdf1b"],
@@ -54,7 +54,7 @@ const FILES = [
   ["ui/motion.js", "bcf0a952305363ac6de105abfdcd2ba1"],
   ["ui/palette.js", "4d9398414129f125044fc9193e459d62"],
   ["ui/plane.js", "46f5e46610cde6fe5eca814ca0046ef2"],
-  ["ui/player.js", "e8642927ec2436c04bba86beb5a61b59"],
+  ["ui/player.js", "f33bb592a9ba204715fa72deaee27826"],
   ["ui/practice.js", "b4bd904d9c4c1d098368feefe4b42b74"],
   ["ui/round.js", "6c3376f11056580d9e161121ce2f6301"],
   ["ui/settings.js", "babe9ff27dbf66fb501c8e31da45e017"],

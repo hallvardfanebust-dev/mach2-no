@@ -4,7 +4,8 @@ import { h, mainButton, secondaryButton } from "./dom.js";
 import { t } from "./text.js";
 
 export const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-export const isTouchDevice = () => matchMedia("(pointer: coarse)").matches;
+/** A phone whose screen also takes a pen does not say «coarse». */
+export const isTouchDevice = () => system() !== "other" || matchMedia("(pointer: coarse)").matches;
 
 /** An iPad asks for the Mac's pages, and is told from a Mac by its touch screen. */
 function system() {

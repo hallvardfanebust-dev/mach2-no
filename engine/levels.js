@@ -41,7 +41,7 @@ export function nextLevel(summary) {
   const open = LEVEL_NUMBERS.filter((number) => lockReason(number, summary) === null);
   return open.find((number) => !summary.passedLevels.has(number))
     ?? open.find((number) => (summary.bestStars.get(number) ?? 0) < TUNING.maxStars)
-    ?? open.at(-1);
+    ?? open[open.length - 1];
 }
 
 /**

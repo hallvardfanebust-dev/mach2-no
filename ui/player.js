@@ -14,12 +14,15 @@ export function playerScreen({ player, onDone, onClose }) {
   let plane = player?.plane ?? PLANES[0];
   const field = h("input", {
     id: "player-name", class: "name-field", type: "text", value: player?.name, placeholder: t("Name"), "aria-label": t("Name"),
-    autocomplete: "off", autocapitalize: "words", spellcheck: "false", enterkeyhint: "done",
+    // Safari suggests the phone owner's full name in a name field, and ignores `autocomplete` there. It leaves a field named «search» alone.
+    name: "search", autocomplete: "off", autocapitalize: "words", spellcheck: "false", enterkeyhint: "done",
     input: () => { done.disabled = validatedName(field.value) === null; },
   });
   const submit = () => {
     const name = validatedName(field.value);
-    if (name !== null) onDone({ name, plane });
+    if (name === null) return;
+    field.blur();  // The browser clears away what it has put around the field before the field is gone.
+    onDone({ name, plane });
   };
   const done = mainButton(t(player ? "Done" : "Start"), submit);
   done.disabled = validatedName(field.value) === null;
@@ -31,7 +34,7 @@ export function playerScreen({ player, onDone, onClose }) {
   const mark = () => tiles.forEach((tile) => tile.setAttribute("aria-pressed", tile.dataset.plane === plane));
   mark();
 
-  const form = h("form", { class: "player-form", submit: (event) => { event.preventDefault(); field.blur(); submit(); } },
+  const form = h("form", { class: "player-form", submit: (event) => { event.preventDefault(); submit(); } },
     field, h("h2", {}, t("Plane")), h("div", { class: "plane-picker" }, ...tiles));
   return sheetScreen({ className: "player", title: t(player ? "web.player" : "Create player"), content: [form], footer: done, onClose });
 }
