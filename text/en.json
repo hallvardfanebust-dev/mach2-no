@@ -132,7 +132,7 @@
   "web.help.write": "If that does not help, write to {1}. Tell us what happened, and which phone and browser you use.",
   "web.install.add": "Add",
   "web.install.android": "Open the browser menu (⋮) and choose “Add to Home screen” or “Install app”.",
-  "web.install.ios": "Tap the Share button, or the three lines in the address bar and then “Share”. Choose “View More”, then “Add to Home Screen”.",
+  "web.install.ios": "Tap the Share button, or the three lines in the address bar and then “Share”. Find “Add to Home Screen”. If you do not see it, scroll down or tap “View More”.",
   "web.install.iosNote": "You start from the beginning there. What you have played in the browser is not carried over.",
   "web.install.later": "Not now",
   "web.install.other": "Look for “Install” in the browser’s menu.",

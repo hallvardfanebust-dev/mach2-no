@@ -3,11 +3,11 @@
 
 // The address is part of the name: every page on a domain shares the caches, and another copy must keep its own.
 const OURS = `mach2 ${self.registration.scope} `;
-const CACHE = `${OURS}2ea95ff1a3af`;
+const CACHE = `${OURS}d5ef3909e6a4`;
 /** Each file with the mark of what is in it. */
 const FILES = [
   ["./", "bc4dcd44c5670839831a99d09458dd42"],
-  ["app.js", "196348eb47bcef0ef72807233d83722e"],
+  ["app.js", "207474ba00efcc751e826394970cbaae"],
   ["engine/answer.js", "bf2c00ba5539a90cfc9c8dee42208ad8"],
   ["engine/days.js", "59fbe4c5d0cab0e4e1c605d53b87262e"],
   ["engine/facts.js", "7ff730d3db48a3e3871900810ab7c966"],
@@ -39,14 +39,14 @@ const FILES = [
   ["sounds/star-2.wav", "ffb31b4ef415a579633858782bead364"],
   ["sounds/star-3.wav", "2feff8300e62106acbcc9421fbb7616a"],
   ["store.js", "e741914731e168683188e940439c2ffb"],
-  ["style.css", "abf5a909e817d81e53d08bf0cea7b4b0"],
-  ["text/en.json", "a79dbded74faf79aa5e2449e94bd9f62"],
-  ["text/nb.json", "fa467aa4b923a08becadf675b4480e48"],
+  ["style.css", "96d0783282c46978a07eacb51c5d1eab"],
+  ["text/en.json", "5901fd1c25a88fa1bace045a4d5c0665"],
+  ["text/nb.json", "5f963f63bcdda9be3a487e202b7b9d27"],
   ["ui/data-error.js", "bcdac29d8ea8804106a6474b223ede0d"],
   ["ui/dom.js", "837e156d76bc1063f9e571be2e886a5e"],
   ["ui/end.js", "431d12b37b6b5e90811dc3b2021a63ea"],
   ["ui/icons.js", "0fe5c2c709e6a7b0616b830d9b58ac0d"],
-  ["ui/install.js", "beb7258a2241d92f3dfddbdb39d3db96"],
+  ["ui/install.js", "989c2083553b893e7dbab5824ca91215"],
   ["ui/level-card.js", "308a1f13de5c3a7c2ccf6276efa4d778"],
   ["ui/levels.js", "84d8a44ff1119bdac01a272f34f0aca7"],
   ["ui/map.js", "da44114d877205e467a31fdb7a9bdf1b"],

@@ -8,7 +8,7 @@ import { memoryStore, savedStore } from "./store.js";
 import { h, reducesMotion } from "./ui/dom.js";
 import { dataErrorScreen } from "./ui/data-error.js";
 import { endScreen } from "./ui/end.js";
-import { installCardSheet, isInstalled, isTouchDevice } from "./ui/install.js";
+import { installCardSheet, isInstalled, isTouchDevice, markWindow } from "./ui/install.js";
 import { levelCardSheet } from "./ui/level-card.js";
 import { levelsScreen } from "./ui/levels.js";
 import { mapScreen } from "./ui/map.js";
@@ -211,7 +211,7 @@ document.addEventListener("visibilitychange", () => {
   // A new day changes the days in a row.
   else if (screen && player && isOnLevels() && shownDay !== localDay(Date.now())) showLevels();
 });
-addEventListener("resize", () => screen?.layout());
+addEventListener("resize", () => { markWindow(); screen?.layout(); });
 
 addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
@@ -219,6 +219,7 @@ addEventListener("beforeinstallprompt", (event) => {
 });
 
 async function start() {
+  markWindow();
   if (await startOffline()) return;
   const address = new URLSearchParams(location.search);
   const language = languageFor(address.get("lang") ?? navigator.language);

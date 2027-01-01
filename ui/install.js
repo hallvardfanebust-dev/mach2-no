@@ -13,6 +13,16 @@ function system() {
   return /Android/.test(navigator.userAgent) ? "android" : "other";
 }
 
+/**
+ * On an iPad the game can be a window on the screen. The iPad then lays its own buttons over the top left corner,
+ * and tells the page nothing about them. The screen's size does not turn with the iPad, so the areas are compared.
+ */
+export function markWindow() {
+  const isPart = outerWidth * outerHeight < screen.width * screen.height * 0.98;
+  const isIPad = navigator.platform !== "iPhone" && system() === "ios";
+  document.documentElement.classList.toggle("in-window", isPart && isIPad && isInstalled());
+}
+
 /** `prompt` is the browser's own offer to install, when it has made one. */
 export function installCardSheet({ prompt, onUsed, onClose }) {
   const kind = system();

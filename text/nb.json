@@ -132,7 +132,7 @@
   "web.help.write": "Hjelper ikke det, skriv til {1}. Fortell hva som skjedde, og hvilken telefon og nettleser du bruker.",
   "web.install.add": "Legg til",
   "web.install.android": "Åpne menyen i nettleseren (⋮), og velg «Legg til på startsiden» eller «Installer app».",
-  "web.install.ios": "Trykk på delingsknappen, eller på de tre strekene i adressefeltet og så «Del». Velg «Vis mer» og «Legg til på Hjem-skjerm».",
+  "web.install.ios": "Trykk på delingsknappen, eller på de tre strekene i adressefeltet og så «Del». Finn «Legg til på Hjem-skjerm». Ser du det ikke, rull ned eller trykk «Vis mer».",
   "web.install.iosNote": "Der begynner du på nytt. Det du har spilt i nettleseren, blir ikke med.",
   "web.install.later": "Ikke nå",
   "web.install.other": "Se etter «Installer» i nettleserens meny.",
